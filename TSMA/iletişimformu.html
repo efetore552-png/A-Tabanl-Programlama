@@ -79,6 +79,31 @@
             <button type="submit" id="kaydet">Gönder</button>
         </form>
         <p id="error" style="color: red"></p>
+
+        <hr>
+
+        <h2>Gönderilen Kayıtlar (Tablo)</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Ad Soyad</th>
+                    <th>Cinsiyet</th>
+                    <th>TC No</th>
+                    <th>E-Posta</th>
+                    <th>Telefon</th>
+                    <th>Kurum</th>
+                    <th>Sebep</th>
+                    <th>Açıklama</th>
+                </tr>
+            </thead>
+            <tbody id="kayitTablosu"></tbody>
+        </table>
+
+        <hr>
+
+        <h2>Gönderilen Kayıtlar (Kartlar)</h2>
+        <div id="kayitKartlari" class="kart-konteynir"></div>
+        
         <script src="script.js"></script>
     </main>
 </body>

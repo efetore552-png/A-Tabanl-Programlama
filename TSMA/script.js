@@ -2,95 +2,98 @@
 
 const form = document.getElementById("İletişimFormu");
 const errormsg = document.getElementById("error");
+const kayitTablosu = document.getElementById("kayitTablosu");
+const kayitKartlari = document.getElementById("kayitKartlari");
+
+let kayitListesi = JSON.parse(localStorage.getItem("kayitListesi")) || [];
+
 
 if (form) {
     form.addEventListener('submit', function(e){
     e.preventDefault();
 
-    const name = document.getElementById("ad").value.trim();
-    const email = document.getElementById("posta").value.trim();
-    const number = document.getElementById("tc").value.trim();
-    const phone = document.getElementById("telefon").value.trim();
+    const yeniKayit = {
+            ad: document.getElementById("ad").value.trim(),
+            soyad: document.getElementById("soyad").value,
+            cinsiyet: document.getElementById("cinsiyet").value,
+            tc: document.getElementById("tc").value.trim(),
+            email: document.getElementById("posta").value.trim(),
+            telefon: document.getElementById("telefon").value.trim(),
+            kurum: document.getElementById("kurum").value,
+            sebep: document.getElementById("sebep").value,
+            aciklama: document.getElementById("aciklama").value
+        };
 
-    if(name.length<3){
-        errormsg.innerText = "İsim en az 3 karakter içermelidir";
-        return;
+    if (yeniKayit.ad.length < 3) {
+            errormsg.innerText = "İsim en az 3 karakter içermelidir";
+            return;
     }
 
-    if(!email.includes('@') || !email.includes(".")){
+    if(!yeniKayit.email.includes('@') || !yeniKayit.email.includes(".")){
         errormsg.innerText = "Email geçerli değil";
         return;
     }
 
-    if(number.length < 11){
+    if(yeniKayit.tc.length < 11){
         errormsg.innerText = "Geçerli bir T.C. Numarası giriniz (en az 11 hane)";
         return;
     }
 
-    if (phone.length < 10) {
+    if (yeniKayit.telefon.length < 10) {
         errormsg.innerText = "Geçerli bir telefon numarası giriniz (en az 10 hane)";
         return;
     }
 
 
     errormsg.innerText = "";
+    kayitListesi.push(yeniKayit);
+    localStorage.setItem("kayitListesi", JSON.stringify(kayitListesi));
 
-    saveName();
-    saveGender();
-    saveEmail();
-    saveNumber();
-    savePhone();
-    saveInstitution();
-    saveReason();
-    saveDescription();
+    ekraniGuncelle();
+    form.reset();
 
     alert("Form geçerli! Gönderiliyor")
     });
 }
 
 
-/*-------------Local Storage-------------*/
-function saveName() {
-  const name = document.getElementById("ad").value.trim();
-  const surname = document.getElementById("soyad").value.trim();
-  
-  localStorage.setItem("Username", `${name} ${surname}`);
+/*-------------Tablo ve Kart Listeleme-------------*/
+function ekraniGuncelle() {
+    if (!kayitTablosu || !kayitKartlari) return;
+
+    kayitTablosu.innerHTML = "";
+    kayitKartlari.innerHTML = "";
+
+    kayitListesi.forEach(function(kayit) {
+        kayitTablosu.innerHTML += `
+            <tr>
+                <td>${kayit.ad} ${kayit.soyad}</td>
+                <td>${kayit.cinsiyet}</td>
+                <td>${kayit.tc}</td>
+                <td>${kayit.email}</td>
+                <td>${kayit.telefon}</td>
+                <td>${kayit.kurum}</td>
+                <td>${kayit.sebep}</td>
+                <td>${kayit.aciklama}</td>
+            </tr>
+        `;
+
+        kayitKartlari.innerHTML += `
+            <div class="kayit-karti">
+                <span class="sebep-etiket">${kayit.sebep}</span>
+                <h4>${kayit.ad} ${kayit.soyad}</h4>
+                <p><strong>Kurum:</strong> ${kayit.kurum}</p>
+                <p><strong>Cinsiyet:</strong> ${kayit.cinsiyet}</p>
+                <p><strong>T.C. No:</strong> ${kayit.tc}</p>
+                <p><strong>E-Posta:</strong> ${kayit.email}</p>
+                <p><strong>Telefon:</strong> ${kayit.telefon}</p>
+                <p><strong>Açıklama:</strong> ${kayit.aciklama}</p>
+            </div>
+        `;
+    });
 }
 
-function saveGender() {
-  const gender = document.getElementById("cinsiyet").value;
-  localStorage.setItem("Cinsiyet", gender);
-}
-
-function saveEmail() {
-  const email = document.getElementById('posta').value;
-  localStorage.setItem("Email", email);
-}
-
-function saveNumber() {
-  const number = document.getElementById('tc').value;
-  localStorage.setItem("TC Number", number);
-}
-
-function savePhone() {
-  const phone = document.getElementById("telefon").value.trim();
-  localStorage.setItem("Telefon", phone);
-}
-
-function saveInstitution() {
-  const institution = document.getElementById("kurum").value;
-  localStorage.setItem("Kurum", institution);
-}
-
-function saveReason() {
-  const reason = document.getElementById("sebep").value;
-  localStorage.setItem("Şikayet Sebebi", reason);
-}
-
-function saveDescription() {
-  const description = document.getElementById("aciklama").value.trim();
-  localStorage.setItem("Açıklama", description);
-}
+ekraniGuncelle();
 
 /*-------------Dark/Light Mode-------------*/
 
