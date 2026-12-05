@@ -1,0 +1,262 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --ana-renk: #14213D;
+    --vurgu-renk: #dc2323;
+    --baglanti-renk: #4b1d70;
+    --zemin: #bbd0ef;
+    --metin: #1F2937;
+    --kenar: #D0D5DD;
+    --zebra: #F2F4F7;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--metin);
+    background-color: var(--zemin);
+    margin: 0;
+}
+
+main {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 24px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+h1, h2 {
+    color: var(--ana-renk);
+}
+
+h2 {
+    font-size: 1.4rem;
+}
+
+a {
+    color: var(--baglanti-renk);
+}
+
+a:hover {
+    color: var(--vurgu-renk);
+}
+
+.vurgu {
+    color: var(--vurgu-renk);
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/*---------- Tablo ----------*/
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--kenar);
+}
+
+th {
+    background-color: var(--ana-renk);
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--zebra);
+}
+
+th:nth-child(1), td:nth-child(1) { width: 30%; }
+th:nth-child(2), td:nth-child(2) { width: 15%; }
+th:nth-child(3), td:nth-child(3) { width: 55%; }
+
+tr th:nth-child(4), tr td:nth-child(4) { width: 40%; }
+tr:has(th:nth-child(4)) th:nth-child(1), tr:has(td:nth-child(4)) td:nth-child(1) { width: 25%; }
+tr:has(th:nth-child(4)) th:nth-child(2), tr:has(td:nth-child(4)) td:nth-child(2) { width: 15%; }
+tr:has(th:nth-child(4)) th:nth-child(3), tr:has(td:nth-child(4)) td:nth-child(3) { width: 20%; }
+
+/*---------- Form ----------*/
+input, select, textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 8px 10px;
+    border: 1px solid var(--kenar);
+    border-radius: 6px;
+    font: inherit;
+}
+
+input[type="radio"], input[type="checkbox"] {
+    width: auto;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--vurgu-renk);
+}
+
+button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--ana-renk);
+    color: whitesmoke;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--vurgu-renk);
+    color: white;
+}
+
+/* ---------- Üst menü ---------- */
+header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    background-color: var(--ana-renk);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: white;
+}
+
+nav {
+    margin-left: auto;
+}
+
+nav ul {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a.aktif {
+    background-color: var(--vurgu-renk);
+    color: var(--ana-renk);
+}
+
+/* ---------- Mobil Uyumluluk ---------- */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        margin-left: 0;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+    }
+
+    main {
+        margin: 12px;
+        padding: 16px;
+    }
+}
+
+/* --------- Karanlık Mod --------- */
+body.dark-mode {
+    background-color: #14171a;
+    color: #e4e6eb;
+}
+
+body.dark-mode main,
+body.dark-mode form {
+    background-color: #1f2428;
+    color: #e4e6eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode h2,
+body.dark-mode label {
+    color: #f0f2f5;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #2b3137;
+    color: #ffffff;
+    border: 1px solid #444c56;
+}
+
+body.dark-mode input:focus,
+body.dark-mode select:focus,
+body.dark-mode textarea:focus {
+    border-color: #58a6ff;
+    outline: none;
+}
+
+#temaBtn {
+    background-color: #2b3137;
+    color: #ffffff;
+    border: 1px solid #444c56;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#temaBtn:hover {
+    background-color: #3a424a;
+}
+
+/* --------- Karanlık Mod (Tablo) --------- */
+body.dark-mode table {
+    background-color: #1f2428;
+    color: #e4e6eb;
+    border-color: #444c56;
+}
+
+body.dark-mode th {
+    background-color: #2b3137;
+    color: #ffffff;
+    border-color: #444c56;
+}
+
+body.dark-mode td {
+    background-color: #1f2428;
+    color: #e4e6eb;
+    border-color: #444c56;
+}
+
+body.dark-mode tr:nth-child(even) td {
+    background-color: #24292e;
+}
+
+body.dark-mode tr:hover td {
+    background-color: #2f363d;
+}
