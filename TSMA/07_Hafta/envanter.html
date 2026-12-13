@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Envanter Yönetimi</title>
+    <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+    <header>
+        <h1>Türk Silah ve Mühimmat Arşivi</h1>
+        <nav>
+            <ul>
+                <li><a href="anasayfa.html">Ana Sayfa</a></li>
+                <li><a href="osmanlı.html">Osmanlı İmparatorluğu</a></li>
+                <li><a href="tc.html">Türkiye Cumhuriyeti</a></li>
+                <li><a href="iletişimformu.html">İletişim Formu</a></li>
+                <li><a href="envanter.html" class="aktif">Envanter Yönetimi</a></li>
+            </ul>
+        </nav>
+        <button id="temaBtn" type="button">🌙 Karanlık Mod</button>
+    </header>
+
+    <main>
+        <h2>Silah ve Mühimmat Ekle / Güncelle</h2>
+
+        <form id="silahFormu">
+            <p>
+                <label for="silahAdi">Silah / Mühimmat Adı</label><br>
+                <input type="text" id="silahAdi" placeholder="Örn: Mauser Model 1903">
+            </p>
+            <p>
+                <label for="donem">Dönem</label><br>
+                <select id="donem">
+                    <option value="">-- Dönem Seçiniz --</option>
+                    <option value="Osmanlı">Osmanlı İmparatorluğu</option>
+                    <option value="Cumhuriyet">Türkiye Cumhuriyeti</option>
+                </select>
+            </p>
+            <p>
+                <label for="kategori">Kategori</label><br>
+                <select id="kategori" disabled>
+                     <option value="">-- Önce Dönem Seçmelisiniz --</option>
+                </select>
+            </p>
+            <p>
+                <label for="uretimYili">Üretim / Kullanım Yılı</label><br>
+                <input type="text" id="uretimYili" maxlength="4" placeholder="Örn: 1453">
+            </p>
+            <p>
+                <label for="silahOzellik">Teknik Özellikler</label><br>
+                <textarea id="silahOzellik" rows="3" cols="40" placeholder="Çap, menzil, malzeme bilgisi..."></textarea>
+            </p>
+
+            <button type="submit" id="silahKaydetBtn">Envantere Ekle</button>
+            <button type="button" id="iptalBtn" style="display: none;">İptal</button>
+        </form>
+
+        <p id="silahError" style="color: red;"></p>
+
+        <hr>
+
+        <h3>Tüm Kayıtlı Silah ve Mühimmatlar</h3>
+        <table border="1" class="envanter-tablosu">
+            <thead>
+                <tr>
+                    <th>Silah Adı</th>
+                    <th>Dönem</th>
+                    <th>Kategori</th>
+                    <th>Yıl</th>
+                    <th>Özellikler</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody id="silahTablosu"></tbody>
+        </table>
+
+        <script src="javascript/script.js"></script>
+    </main>
+</body>
+</html>
